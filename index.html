@@ -13,6 +13,7 @@
     --accent: #0f766e;
     --accent-light: #f0fdfa;
     --border: #e2e8f0;
+    --danger: #dc2626;
   }
   @media (prefers-color-scheme: dark) {
     :root {
@@ -23,6 +24,7 @@
       --accent: #2dd4bf;
       --accent-light: #134e4a;
       --border: #334155;
+      --danger: #f87171;
     }
   }
   * { box-sizing: border-box; }
@@ -34,18 +36,23 @@
     font: 15px/1.6 system-ui, -apple-system, "Noto Sans TC", sans-serif;
   }
   .container {
-    max-width: 1120px;
+    max-width: 1140px;
     margin: 0 auto;
   }
   header {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 20px;
+    padding-bottom: 14px;
+    border-bottom: 2px solid var(--accent);
+  }
+  .header-top {
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
     align-items: flex-end;
     gap: 12px;
-    margin-bottom: 20px;
-    padding-bottom: 14px;
-    border-bottom: 2px solid var(--accent);
   }
   h1 {
     margin: 0 0 4px;
@@ -55,6 +62,57 @@
   .meta {
     color: var(--muted);
     font-size: 13px;
+  }
+  .budget-banner {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    background: var(--accent-light);
+    border: 1px solid var(--accent);
+    border-radius: 10px;
+    padding: 12px 16px;
+    font-size: 14px;
+  }
+  .budget-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 16px;
+  }
+  .budget-main {
+    font-weight: 700;
+    color: var(--accent);
+    font-size: 16px;
+  }
+  .budget-detail {
+    color: var(--text);
+    font-size: 13px;
+  }
+  .rate-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    font-size: 12px;
+    color: var(--muted);
+    padding-top: 6px;
+    border-top: 1px dashed var(--border);
+  }
+  .rate-bar label {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .rate-input {
+    width: 68px;
+    padding: 2px 6px;
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    background: var(--card);
+    color: var(--text);
+    font: inherit;
+    text-align: right;
   }
   .actions {
     display: flex;
@@ -76,6 +134,20 @@
     color: #fff;
     border-color: var(--accent);
     font-weight: 600;
+  }
+  button.sm {
+    padding: 4px 10px;
+    font-size: 12px;
+  }
+  button.del-btn {
+    padding: 2px 7px;
+    font-size: 12px;
+    color: var(--danger);
+    border-color: transparent;
+    background: transparent;
+  }
+  button.del-btn:hover {
+    background: rgba(220, 38, 38, 0.1);
   }
   .filter-bar {
     display: flex;
@@ -115,6 +187,11 @@
     font-size: 16px;
     color: var(--accent);
   }
+  .box-actions {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
   .price-table, .hotel-table {
     width: 100%;
     border-collapse: collapse;
@@ -139,13 +216,20 @@
     text-align: right;
     white-space: nowrap;
   }
-  .hotel-table td.c, .hotel-table th.c {
+  .hotel-table td.c, .hotel-table th.c,
+  .price-table td.c, .price-table th.c {
     text-align: center;
     white-space: nowrap;
   }
+  .sub-note {
+    display: block;
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 2px;
+  }
   .tbl-input {
     width: 100%;
-    min-width: 88px;
+    min-width: 84px;
     padding: 4px 6px;
     border: 1px dashed var(--border);
     border-radius: 5px;
@@ -162,7 +246,10 @@
   }
   .tbl-input.num {
     text-align: right;
-    min-width: 85px;
+    min-width: 96px;
+  }
+  .tbl-input.wide {
+    min-width: 180px;
   }
   .day-card {
     background: var(--card);
@@ -230,30 +317,45 @@
     .actions, .filter-bar, .no-print { display: none !important; }
     .summary-box, .day-card { break-inside: avoid; border: 1px solid #ccc; margin-bottom: 8px; padding: 8px 12px; }
     .day-card { border-left: 4px solid #0f766e; }
-    .tbl-input { border: none; padding: 0; }
+    .tbl-input, .rate-input { border: none; padding: 0; }
   }
 </style>
 </head>
 <body>
 <div class="container">
   <header>
-    <div>
-      <h1>歐洲 16 天行程與住宿表（米蘭・南義・馬爾他・巴黎）</h1>
-      <div class="meta">2027/06/11 (五) – 06/26 (六) ｜ 6 人同行 ｜ 14 晚地面住宿 + 1 晚機上</div>
+    <div class="header-top">
+      <div>
+        <h1>歐洲 16 天行程與住宿表（米蘭・南義・馬爾他・巴黎）</h1>
+        <div class="meta">2027/06/11 (五) – 06/26 (六) ｜ 6 人同行 ｜ 14 晚地面住宿 + 1 晚機上</div>
+      </div>
+      <div class="actions">
+        <button onclick="exportData()">匯出 JSON 備份</button>
+        <button onclick="document.getElementById('imp').click()">匯入 JSON</button>
+        <input type="file" id="imp" accept=".json" hidden onchange="importData(event)">
+        <button onclick="clearHotels()">清除住宿填寫</button>
+        <button class="primary" onclick="window.print()">列印 / 存成 PDF</button>
+      </div>
     </div>
-    <div class="actions">
-      <button onclick="exportData()">匯出 JSON 備份</button>
-      <button onclick="document.getElementById('imp').click()">匯入 JSON</button>
-      <input type="file" id="imp" accept=".json" hidden onchange="importData(event)">
-      <button onclick="clearHotels()">清除住宿填寫</button>
-      <button class="primary" onclick="window.print()">列印 / 存成 PDF</button>
+    <div class="budget-banner">
+      <div class="budget-row">
+        <div class="budget-main">💰 目前每人預算結算：<span id="pp-total">TWD 137,472</span></div>
+        <div class="budget-detail" id="pp-breakdown"></div>
+      </div>
+      <div class="rate-bar">
+        <span>匯率換算設定（可隨時修改即時重算）：</span>
+        <label>1 EUR = <input class="rate-input" id="rate-eur" type="number" step="0.01" value="35.66" oninput="updateRates()"> TWD</label>
+        <label>1 JPY = <input class="rate-input" id="rate-jpy" type="number" step="0.001" value="0.205" oninput="updateRates()"> TWD</label>
+      </div>
     </div>
   </header>
 
   <div class="summary-box">
     <div class="summary-box-head">
-      <h2>🏨 住宿總表（已預填日期、天數、區域；其餘欄位可直接點擊編輯並自動儲存）</h2>
-      <button class="no-print" id="copyBtn" onclick="copyHotelTable()">📋 複製表格（可貼至 Excel / Google Sheets）</button>
+      <h2>🏨 住宿總表（已預填日期、天數、區域；輸入外幣金額將自動依匯率結算為台幣）</h2>
+      <div class="box-actions no-print">
+        <button class="sm" id="copyBtn" onclick="copyHotelTable()">📋 複製表格（Excel）</button>
+      </div>
     </div>
     <table class="hotel-table">
       <thead>
@@ -270,9 +372,9 @@
       <tbody id="hotel-tbody"></tbody>
       <tfoot>
         <tr>
-          <td><strong>合計</strong></td>
+          <td><strong>合計（台幣結算）</strong></td>
           <td class="c"><strong id="total-nights">14 晚</strong></td>
-          <td colspan="4" class="meta">輸入純數字或含幣別金額（如 <code>TWD 18,000</code> 或 <code>€600</code>），系統自動分類加總並同步至下方行程</td>
+          <td colspan="4" class="meta">輸入純數字預設為台幣，輸入 <code>€600</code> 或 <code>JPY 30000</code> 會自動依上方匯率折合台幣結算</td>
           <td class="r"><strong id="total-price">TWD 0</strong></td>
         </tr>
       </tfoot>
@@ -281,7 +383,12 @@
 
   <div class="summary-box">
     <div class="summary-box-head">
-      <h2>✈️ 已確認航班報價一覽（6 人同行）</h2>
+      <h2>✈️ 已確認航班報價一覽（6 人同行，可直接編輯並即時更新每人預算）</h2>
+      <div class="box-actions no-print">
+        <button class="sm" onclick="addFlightRow()">＋ 新增航段 / 加購行李</button>
+        <button class="sm" onclick="resetFlights()">↺ 還原預設航班</button>
+        <button class="sm" id="copyFlightBtn" onclick="copyFlightTable()">📋 複製表格（Excel）</button>
+      </div>
     </div>
     <table class="price-table">
       <thead>
@@ -289,52 +396,20 @@
           <th>日期</th>
           <th>航段與班次</th>
           <th>行李與票價條件</th>
-          <th class="r">每人報價</th>
-          <th class="r">6 人總計</th>
+          <th class="r">每人報價（可填外幣）</th>
+          <th class="r">6 人總計（TWD）</th>
+          <th class="c no-print" style="width:42px">操作</th>
         </tr>
       </thead>
-      <tbody>
+      <tbody id="flight-tbody"></tbody>
+      <tfoot>
         <tr>
-          <td>06/11–06/26</td>
-          <td>國際線四段聯程（長榮 BR190/191 ＋ 北歐航空 SAS：TSA-HND-CPH-MXP / CDG-CPH-HND-TSA）</td>
-          <td>商務艙／豪經艙；含 2×32KG 託運；退票 TWD 7,318 起、更改 TWD 0 起</td>
-          <td class="r">TWD 118,238</td>
-          <td class="r">TWD 709,428</td>
+          <td colspan="3"><strong>已查詢機票小計（台幣結算；可點「＋ 新增航段 / 加購行李」補列託運費）</strong></td>
+          <td class="r"><strong id="f-total-pp">TWD 137,472</strong></td>
+          <td class="r"><strong id="f-total-6">TWD 824,835</strong></td>
+          <td class="no-print"></td>
         </tr>
-        <tr>
-          <td>06/15 (二)</td>
-          <td>義大利航空 AZ1649（08:55 米蘭林納 LIN → 10:20 巴里 BRI）</td>
-          <td>經濟艙 L；<strong>無免費託運行李</strong>（需另加購）；不可退票、更改 TWD 2,390 起</td>
-          <td class="r">TWD 2,982</td>
-          <td class="r">TWD 17,892</td>
-        </tr>
-        <tr>
-          <td>06/18 (五)</td>
-          <td>瑞安航空 FR 7107（12:40 巴里 BRI → 14:00 馬爾他 MLA，Malta Air 營運）</td>
-          <td>PLUS 票價；<strong>含 20KG 託運行李</strong></td>
-          <td class="r">€82.98</td>
-          <td class="r">€497.88</td>
-        </tr>
-        <tr>
-          <td>06/20 (日)</td>
-          <td>瑞安航空 FR 1723（13:05 馬爾他 MLA → 14:25 拿坡里 NAP，Malta Air 營運）</td>
-          <td>PLUS 票價；<strong>含 20KG 託運行李</strong></td>
-          <td class="r">€105.48</td>
-          <td class="r">€632.88</td>
-        </tr>
-        <tr>
-          <td>06/24 (四)</td>
-          <td>法國航空 AF1579（06:05 拿坡里 NAP → 08:30 巴黎戴高樂 CDG T6，空中巴士 A220）</td>
-          <td>經濟艙 L；<strong>無免費託運行李</strong>（需另加購）；不可退票、不可更改</td>
-          <td class="r">TWD 9,532</td>
-          <td class="r">TWD 57,192</td>
-        </tr>
-        <tr>
-          <td colspan="3"><strong>已查詢機票小計（尚未含 06/15 與 06/24 額外加購託運行李費用）</strong></td>
-          <td class="r"><strong>TWD 130,752<br>＋ €188.46</strong></td>
-          <td class="r"><strong>TWD 784,512<br>＋ €1,130.76</strong></td>
-        </tr>
-      </tbody>
+      </tfoot>
     </table>
   </div>
 
@@ -347,6 +422,47 @@
 
 <script>
 const STORAGE_KEY = "eu-trip-hotels-table-v3";
+const FLIGHTS_KEY = "eu-trip-flights-table-v1";
+const RATES_KEY = "eu-trip-rates-v1";
+const GROUP_SIZE = 6;
+
+const DEFAULT_FLIGHTS = [
+  {
+    id: "f1",
+    date: "06/11–06/26",
+    route: "國際線四段聯程（長榮 BR190/191 ＋ 北歐航空 SAS：TSA-HND-CPH-MXP / CDG-CPH-HND-TSA）",
+    note: "商務艙／豪經艙；含 2×32KG 託運；退票 TWD 7,318 起、更改 TWD 0 起",
+    pricePP: "TWD 118,238"
+  },
+  {
+    id: "f2",
+    date: "06/15 (二)",
+    route: "義大利航空 AZ1649（08:55 米蘭林納 LIN → 10:20 巴里 BRI）",
+    note: "經濟艙 L；無免費託運行李（需另加購）；不可退票、更改 TWD 2,390 起",
+    pricePP: "TWD 2,982"
+  },
+  {
+    id: "f3",
+    date: "06/18 (五)",
+    route: "瑞安航空 FR 7107（12:40 巴里 BRI → 14:00 馬爾他 MLA，Malta Air 營運）",
+    note: "PLUS 票價；含 20KG 託運行李",
+    pricePP: "€82.98"
+  },
+  {
+    id: "f4",
+    date: "06/20 (日)",
+    route: "瑞安航空 FR 1723（13:05 馬爾他 MLA → 14:25 拿坡里 NAP，Malta Air 營運）",
+    note: "PLUS 票價；含 20KG 託運行李",
+    pricePP: "€105.48"
+  },
+  {
+    id: "f5",
+    date: "06/24 (四)",
+    route: "法國航空 AF1579（06:05 拿坡里 NAP → 08:30 巴黎戴高樂 CDG T6，空中巴士 A220）",
+    note: "經濟艙 L；無免費託運行李（需另加購）；不可退票、不可更改",
+    pricePP: "TWD 9,532"
+  }
+];
 
 const STAYS = [
   { id: "s1", dates: "06/11 – 06/12", nights: 1, area: "東京羽田周邊" },
@@ -412,6 +528,41 @@ const DATA = [
     plan: "羽田機場免稅店最後採買，下午 15:05 平安返抵台北松山機場。" }
 ];
 
+function loadRates() {
+  try {
+    const r = JSON.parse(localStorage.getItem(RATES_KEY));
+    if (r && r.eur && r.jpy) {
+      document.getElementById("rate-eur").value = r.eur;
+      document.getElementById("rate-jpy").value = r.jpy;
+    }
+  } catch (e) {}
+}
+
+function getRates() {
+  return {
+    eur: parseFloat(document.getElementById("rate-eur").value) || 35.66,
+    jpy: parseFloat(document.getElementById("rate-jpy").value) || 0.205
+  };
+}
+
+function updateRates() {
+  const r = getRates();
+  try { localStorage.setItem(RATES_KEY, JSON.stringify(r)); } catch (e) {}
+  updateTotals();
+}
+
+function parseToTWD(rawStr, rates) {
+  const raw = String(rawStr || "").trim();
+  if (!raw) return { twd: 0, isForeign: false };
+  const numMatch = raw.replace(/,/g, "").match(/(\d+(?:\.\d+)?)/);
+  if (!numMatch) return { twd: 0, isForeign: false };
+  const val = parseFloat(numMatch[1]);
+  if (/€|eur/i.test(raw)) return { twd: val * rates.eur, isForeign: true };
+  if (/¥|jpy|日幣|日圓/i.test(raw)) return { twd: val * rates.jpy, isForeign: true };
+  return { twd: val, isForeign: false };
+}
+
+/* ---------- 住宿儲存與讀取 ---------- */
 function loadStore() {
   try { return JSON.parse(localStorage.getItem(STORAGE_KEY)) || {}; }
   catch (e) { return {}; }
@@ -443,31 +594,123 @@ function updateStay(id, field, val) {
   renderDays();
 }
 
+/* ---------- 航班儲存、讀取與編輯 ---------- */
+function loadFlights() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(FLIGHTS_KEY));
+    if (Array.isArray(saved) && saved.length) return saved;
+  } catch (e) {}
+  return DEFAULT_FLIGHTS.map(f => ({ ...f }));
+}
+
+function saveFlights(list) {
+  try { localStorage.setItem(FLIGHTS_KEY, JSON.stringify(list)); } catch (e) {}
+}
+
+function updateFlight(id, field, val) {
+  const list = loadFlights();
+  const item = list.find(x => x.id === id);
+  if (!item) return;
+  item[field] = val;
+  saveFlights(list);
+  updateTotals();
+}
+
+function addFlightRow() {
+  const list = loadFlights();
+  list.push({
+    id: "f" + Date.now(),
+    date: "",
+    route: "",
+    note: "",
+    pricePP: ""
+  });
+  saveFlights(list);
+  renderFlightTable();
+}
+
+function deleteFlightRow(id) {
+  const list = loadFlights();
+  if (list.length <= 1) {
+    if (!confirm("確定清除最後一筆航班資料嗎？")) return;
+    saveFlights([{ id: "f" + Date.now(), date: "", route: "", note: "", pricePP: "" }]);
+  } else {
+    saveFlights(list.filter(x => x.id !== id));
+  }
+  renderFlightTable();
+}
+
+function resetFlights() {
+  if (!confirm("確定還原為預設的 5 筆航班報價資料嗎？")) return;
+  try { localStorage.removeItem(FLIGHTS_KEY); } catch (e) {}
+  renderFlightTable();
+}
+
+function renderFlightTable() {
+  const list = loadFlights();
+  const tbody = document.getElementById("flight-tbody");
+  tbody.innerHTML = list.map(f => `
+    <tr>
+      <td><input class="tbl-input" style="min-width:92px" placeholder="如：06/15 (二)" value="${esc(f.date)}" oninput="updateFlight('${f.id}','date',this.value)"></td>
+      <td><input class="tbl-input wide" placeholder="航段與班次說明" value="${esc(f.route)}" oninput="updateFlight('${f.id}','route',this.value)"></td>
+      <td><input class="tbl-input wide" placeholder="行李與票價條件" value="${esc(f.note)}" oninput="updateFlight('${f.id}','note',this.value)"></td>
+      <td class="r">
+        <input class="tbl-input num" placeholder="如：TWD 3,000 或 €80" value="${esc(f.pricePP)}" oninput="updateFlight('${f.id}','pricePP',this.value)">
+        <span class="sub-note" id="f-twd-${f.id}"></span>
+      </td>
+      <td class="r"><strong id="f-all-${f.id}">TWD 0</strong></td>
+      <td class="c no-print"><button class="del-btn" title="刪除此列" onclick="deleteFlightRow('${f.id}')">✕</button></td>
+    </tr>
+  `).join("");
+  updateTotals();
+}
+
+/* ---------- 總計與台幣即時結算 ---------- */
+const fmtTWD = n => `TWD ${Math.round(n).toLocaleString()}`;
+
 function updateTotals() {
   const store = loadStore();
-  let nights = 0;
-  const sums = { TWD: 0, EUR: 0, JPY: 0 };
+  const flights = loadFlights();
+  const rates = getRates();
 
+  // 1. 計算住宿總計（台幣）
+  let nights = 0;
+  let hotelTotalTWD = 0;
   STAYS.forEach(s => {
     const row = getRowData(s, store);
     nights += Number(row.nights) || 0;
-
-    const raw = String(row.price || "").trim();
-    if (!raw) return;
-    const numMatch = raw.replace(/,/g, "").match(/(\d+(?:\.\d+)?)/);
-    if (!numMatch) return;
-    const val = parseFloat(numMatch[1]);
-    if (/€|eur/i.test(raw)) sums.EUR += val;
-    else if (/¥|jpy|日幣|日圓/i.test(raw)) sums.JPY += val;
-    else sums.TWD += val;
+    hotelTotalTWD += parseToTWD(row.price, rates).twd;
   });
 
+  // 2. 計算航班總計（台幣）並更新每列折合數字
+  let flightPP = 0;
+  flights.forEach(f => {
+    const parsed = parseToTWD(f.pricePP, rates);
+    flightPP += parsed.twd;
+    const twdHintEl = document.getElementById(`f-twd-${f.id}`);
+    const allEl = document.getElementById(`f-all-${f.id}`);
+    if (twdHintEl) {
+      twdHintEl.textContent = parsed.isForeign && parsed.twd > 0 ? `≈ ${fmtTWD(parsed.twd)}` : "";
+    }
+    if (allEl) {
+      allEl.textContent = fmtTWD(parsed.twd * GROUP_SIZE);
+    }
+  });
+  const flightAll = flightPP * GROUP_SIZE;
+
+  document.getElementById("f-total-pp").textContent = fmtTWD(flightPP);
+  document.getElementById("f-total-6").textContent = fmtTWD(flightAll);
+
+  // 3. 更新住宿總計
   document.getElementById("total-nights").textContent = `${nights} 晚`;
-  const parts = [];
-  if (sums.TWD > 0 || (sums.EUR === 0 && sums.JPY === 0)) parts.push(`TWD ${Math.round(sums.TWD).toLocaleString()}`);
-  if (sums.EUR > 0) parts.push(`€${sums.EUR.toLocaleString(undefined, { minimumFractionDigits: 0, maximumFractionDigits: 2 })}`);
-  if (sums.JPY > 0) parts.push(`JPY ${Math.round(sums.JPY).toLocaleString()}`);
-  document.getElementById("total-price").innerHTML = parts.join("<br>");
+  document.getElementById("total-price").textContent = fmtTWD(hotelTotalTWD);
+
+  // 4. 更新表頭每人預算結算
+  const hotelPP = hotelTotalTWD / GROUP_SIZE;
+  const grandPP = flightPP + hotelPP;
+  document.getElementById("pp-total").textContent = fmtTWD(grandPP);
+  document.getElementById("pp-breakdown").textContent =
+    `（已確認機票：${fmtTWD(flightPP)} ｜ 住宿分攤(6人均分)：${fmtTWD(hotelPP)} ｜ 6人總計：${fmtTWD(flightAll + hotelTotalTWD)}）`;
 }
 
 function renderHotelTable() {
@@ -536,19 +779,41 @@ function copyHotelTable() {
   const text = [header, ...rows].join("\n");
   navigator.clipboard.writeText(text).then(() => {
     const btn = document.getElementById("copyBtn");
-    btn.textContent = "✅ 已複製（可直接貼上 Excel）";
-    setTimeout(() => { btn.textContent = "📋 複製表格（可貼至 Excel / Google Sheets）"; }, 2200);
+    btn.textContent = "✅ 已複製（可貼至 Excel）";
+    setTimeout(() => { btn.textContent = "📋 複製表格（Excel）"; }, 2200);
+  });
+}
+
+function copyFlightTable() {
+  const flights = loadFlights();
+  const rates = getRates();
+  const header = ["日期", "航段與班次", "行李與票價條件", "每人原幣報價", "每人台幣(TWD)", "6人總計(TWD)"].join("\t");
+  const rows = flights.map(f => {
+    const twd = Math.round(parseToTWD(f.pricePP, rates).twd);
+    return [f.date, f.route, f.note, f.pricePP, twd, twd * GROUP_SIZE].join("\t");
+  });
+  const text = [header, ...rows].join("\n");
+  navigator.clipboard.writeText(text).then(() => {
+    const btn = document.getElementById("copyFlightBtn");
+    btn.textContent = "✅ 已複製（可貼至 Excel）";
+    setTimeout(() => { btn.textContent = "📋 複製表格（Excel）"; }, 2200);
   });
 }
 
 function exportData() {
   const store = loadStore();
-  const full = {};
-  STAYS.forEach(s => { full[s.id] = getRowData(s, store); });
-  const blob = new Blob([JSON.stringify(full, null, 2)], { type: "application/json" });
+  const fullHotels = {};
+  STAYS.forEach(s => { fullHotels[s.id] = getRowData(s, store); });
+  const payload = {
+    version: 2,
+    rates: getRates(),
+    hotels: fullHotels,
+    flights: loadFlights()
+  };
+  const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
   const a = document.createElement("a");
   a.href = URL.createObjectURL(blob);
-  a.download = "europe_16d_hotels.json";
+  a.download = "europe_16d_backup.json";
   a.click();
 }
 
@@ -559,8 +824,20 @@ function importData(e) {
   reader.onload = () => {
     try {
       const obj = JSON.parse(reader.result);
-      saveStore(obj);
+      if (obj && obj.version === 2) {
+        if (obj.hotels) saveStore(obj.hotels);
+        if (Array.isArray(obj.flights)) saveFlights(obj.flights);
+        if (obj.rates && obj.rates.eur && obj.rates.jpy) {
+          document.getElementById("rate-eur").value = obj.rates.eur;
+          document.getElementById("rate-jpy").value = obj.rates.jpy;
+          try { localStorage.setItem(RATES_KEY, JSON.stringify(obj.rates)); } catch (e) {}
+        }
+      } else {
+        // 相容舊版僅含住宿資料的 JSON
+        saveStore(obj);
+      }
       renderHotelTable();
+      renderFlightTable();
       renderDays();
     } catch (err) {
       alert("JSON 檔案格式不正確");
@@ -581,7 +858,9 @@ function esc(s) {
   return String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 }
 
+loadRates();
 renderHotelTable();
+renderFlightTable();
 renderDays();
 </script>
 </body>
