@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>歐洲 16 天精簡行程與住宿表（2027/06/11–06/26）</title>
+<style>
+  :root {
+    --bg: #f8fafc;
+    --card: #ffffff;
+    --text: #1e293b;
+    --muted: #64748b;
+    --accent: #0f766e;
+    --accent-light: #f0fdfa;
+    --border: #e2e8f0;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #2dd4bf;
+      --accent-light: #134e4a;
+      --border: #334155;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 20px 16px 40px;
+    background: var(--bg);
+    color: var(--text);
+    font: 15px/1.6 system-ui, -apple-system, "Noto Sans TC", sans-serif;
+  }
+  .container {
+    max-width: 1120px;
+    margin: 0 auto;
+  }
+  header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 12px;
+    margin-bottom: 20px;
+    padding-bottom: 14px;
+    border-bottom: 2px solid var(--accent);
+  }
+  h1 {
+    margin: 0 0 4px;
+    font-size: 22px;
+    color: var(--accent);
+  }
+  .meta {
+    color: var(--muted);
+    font-size: 13px;
+  }
+  .actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  button {
+    padding: 7px 14px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--text);
+    font: inherit;
+    font-size: 13px;
+    cursor: pointer;
+  }
+  button.primary {
+    background: var(--accent);
+    color: #fff;
+    border-color: var(--accent);
+    font-weight: 600;
+  }
+  .filter-bar {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 16px;
+  }
+  .filter-bar input {
+    flex: 1;
+    min-width: 220px;
+    padding: 8px 12px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--text);
+    font: inherit;
+  }
+  .summary-box {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 16px;
+    margin-bottom: 20px;
+    font-size: 14px;
+    overflow-x: auto;
+  }
+  .summary-box-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+  .summary-box h2 {
+    margin: 0;
+    font-size: 16px;
+    color: var(--accent);
+  }
+  .price-table, .hotel-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 8px;
+    font-size: 13px;
+  }
+  .price-table th, .price-table td,
+  .hotel-table th, .hotel-table td {
+    border: 1px solid var(--border);
+    padding: 6px 8px;
+    text-align: left;
+    vertical-align: middle;
+  }
+  .price-table th, .hotel-table th {
+    background: var(--accent-light);
+    color: var(--accent);
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .price-table td.r, .price-table th.r,
+  .hotel-table td.r, .hotel-table th.r {
+    text-align: right;
+    white-space: nowrap;
+  }
+  .hotel-table td.c, .hotel-table th.c {
+    text-align: center;
+    white-space: nowrap;
+  }
+  .tbl-input {
+    width: 100%;
+    min-width: 88px;
+    padding: 4px 6px;
+    border: 1px dashed var(--border);
+    border-radius: 5px;
+    background: transparent;
+    color: var(--text);
+    font: inherit;
+    font-size: 13px;
+  }
+  .tbl-input:focus {
+    outline: none;
+    border-style: solid;
+    border-color: var(--accent);
+    background: var(--accent-light);
+  }
+  .tbl-input.num {
+    text-align: right;
+    min-width: 85px;
+  }
+  .day-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-left: 5px solid var(--accent);
+    border-radius: 10px;
+    padding: 14px 16px;
+    margin-bottom: 12px;
+  }
+  .day-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8px;
+    margin-bottom: 10px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--border);
+  }
+  .day-title {
+    font-weight: 700;
+    font-size: 16px;
+  }
+  .day-badge {
+    display: inline-block;
+    background: var(--accent);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 6px;
+    margin-right: 6px;
+  }
+  .stay-tag {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--accent);
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  .row-item {
+    display: grid;
+    grid-template-columns: 76px 1fr;
+    gap: 8px;
+    align-items: baseline;
+  }
+  .label {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--muted);
+  }
+  .hotel-preview {
+    font-size: 14px;
+    color: var(--text);
+  }
+  .hotel-preview.empty {
+    color: var(--muted);
+    font-style: italic;
+  }
+  @media print {
+    body { background: #fff; color: #000; padding: 0; font-size: 12px; }
+    .actions, .filter-bar, .no-print { display: none !important; }
+    .summary-box, .day-card { break-inside: avoid; border: 1px solid #ccc; margin-bottom: 8px; padding: 8px 12px; }
+    .day-card { border-left: 4px solid #0f766e; }
+    .tbl-input { border: none; padding: 0; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div>
+      <h1>歐洲 16 天行程與住宿表（米蘭・南義・馬爾他・巴黎）</h1>
+      <div class="meta">2027/06/11 (五) – 06/26 (六) ｜ 6 人同行 ｜ 14 晚地面住宿 + 1 晚機上</div>
+    </div>
+    <div class="actions">
+      <button onclick="exportData()">匯出 JSON 備份</button>
+      <button onclick="document.getElementById('imp').click()">匯入 JSON</button>
+      <input type="file" id="imp" accept=".json" hidden onchange="importData(event)">
+      <button onclick="clearHotels()">清除住宿填寫</button>
+      <button class="primary" onclick="window.print()">列印 / 存成 PDF</button>
+    </div>
+  </header>
+
+  <div class="summary-box">
+    <div class="summary-box-head">
+      <h2>🏨 住宿總表（已預填日期、天數、區域；其餘欄位可直接點擊編輯並自動儲存）</h2>
+      <button class="no-print" id="copyBtn" onclick="copyHotelTable()">📋 複製表格（可貼至 Excel / Google Sheets）</button>
+    </div>
+    <table class="hotel-table">
+      <thead>
+        <tr>
+          <th>住宿日期</th>
+          <th class="c">天數</th>
+          <th>區域</th>
+          <th>住宿名稱</th>
+          <th>房型配置</th>
+          <th>訂房來源</th>
+          <th class="r">價格（總價）</th>
+        </tr>
+      </thead>
+      <tbody id="hotel-tbody"></tbody>
+      <tfoot>
+        <tr>
+          <td><strong>合計</strong></td>
+          <td class="c"><strong id="total-nights">14 晚</strong></td>
+          <td colspan="4" class="meta">輸入純數字或含幣別金額（如 <code>TWD 18,000</code> 或 <code>€600</code>），系統自動分類加總並同步至下方行程</td>
+          <td class="r"><strong id="total-price">TWD 0</strong></td>
+        </tr>
+      </tfoot>
+    </table>
+  </div>
+
+  <div class="summary-box">
+    <div class="summary-box-head">
+      <h2>✈️ 已確認航班報價一覽（6 人同行）</h2>
+    </div>
+    <table class="price-table">
+      <thead>
+        <tr>
+          <th>日期</th>
+          <th>航段與班次</th>
+          <th>行李與票價條件</th>
+          <th class="r">每人報價</th>
+          <th class="r">6 人總計</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>06/11–06/26</td>
+          <td>國際線四段聯程（長榮 BR190/191 ＋ 北歐航空 SAS：TSA-HND-CPH-MXP / CDG-CPH-HND-TSA）</td>
+          <td>商務艙／豪經艙；含 2×32KG 託運；退票 TWD 7,318 起、更改 TWD 0 起</td>
+          <td class="r">TWD 118,238</td>
+          <td class="r">TWD 709,428</td>
+        </tr>
+        <tr>
+          <td>06/15 (二)</td>
+          <td>義大利航空 AZ1649（08:55 米蘭林納 LIN → 10:20 巴里 BRI）</td>
+          <td>經濟艙 L；<strong>無免費託運行李</strong>（需另加購）；不可退票、更改 TWD 2,390 起</td>
+          <td class="r">TWD 2,982</td>
+          <td class="r">TWD 17,892</td>
+        </tr>
+        <tr>
+          <td>06/18 (五)</td>
+          <td>瑞安航空 FR 7107（12:40 巴里 BRI → 14:00 馬爾他 MLA，Malta Air 營運）</td>
+          <td>PLUS 票價；<strong>含 20KG 託運行李</strong></td>
+          <td class="r">€82.98</td>
+          <td class="r">€497.88</td>
+        </tr>
+        <tr>
+          <td>06/20 (日)</td>
+          <td>瑞安航空 FR 1723（13:05 馬爾他 MLA → 14:25 拿坡里 NAP，Malta Air 營運）</td>
+          <td>PLUS 票價；<strong>含 20KG 託運行李</strong></td>
+          <td class="r">€105.48</td>
+          <td class="r">€632.88</td>
+        </tr>
+        <tr>
+          <td>06/24 (四)</td>
+          <td>易捷航空 U24183（06:55 拿坡里 NAP → 09:15 巴黎歐里 ORY）</td>
+          <td>經濟艙 Y；<strong>無免費託運行李</strong>（需另加購）；退票 TWD 3,435 起、更改 TWD 1,693 起</td>
+          <td class="r">TWD 3,625</td>
+          <td class="r">TWD 21,750</td>
+        </tr>
+        <tr>
+          <td colspan="3"><strong>已查詢機票小計（尚未含 06/15 與 06/24 額外加購託運行李費用）</strong></td>
+          <td class="r"><strong>TWD 124,845<br>＋ €188.46</strong></td>
+          <td class="r"><strong>TWD 749,070<br>＋ €1,130.76</strong></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="filter-bar">
+    <input type="text" id="q" placeholder="輸入日期、城市、航班、住宿或景點關鍵字快速篩選（例如：馬爾他、FR 1723、FlixBus）..." oninput="renderDays()">
+  </div>
+
+  <div id="itinerary"></div>
+</div>
+
+<script>
+const STORAGE_KEY = "eu-trip-hotels-table-v3";
+
+const STAYS = [
+  { id: "s1", dates: "06/11 – 06/12", nights: 1, area: "東京羽田周邊" },
+  { id: "s2", dates: "06/12 – 06/13", nights: 1, area: "哥本哈根機場周邊" },
+  { id: "s3", dates: "06/13 – 06/15", nights: 2, area: "米蘭 Milan" },
+  { id: "s4", dates: "06/15 – 06/16", nights: 1, area: "馬泰拉 Matera" },
+  { id: "s5", dates: "06/16 – 06/17", nights: 1, area: "莫諾波利 Monopoli" },
+  { id: "s6", dates: "06/17 – 06/18", nights: 1, area: "巴里 Bari" },
+  { id: "s7", dates: "06/18 – 06/20", nights: 2, area: "馬爾他瓦萊塔 Valletta" },
+  { id: "s8", dates: "06/20 – 06/22", nights: 2, area: "蘇連多 Sorrento" },
+  { id: "s9", dates: "06/22 – 06/24", nights: 2, area: "拿坡里 Napoli" },
+  { id: "s10", dates: "06/24 – 06/25", nights: 1, area: "巴黎 Paris（建議 CDG 或 RER B 線周邊）" }
+];
+
+const DATA = [
+  { day: "D1", date: "06/11 (五)", route: "台北 TSA → 東京 HND", stayId: "s1", nightNote: "宿：東京羽田周邊（1 晚）",
+    traffic: "✈️ 長榮航空 BR190（16:20 台北松山 T1 → 20:20 東京羽田 T3，飛行 3h，商務艙 D，行李 2×32KG）｜四段聯程機票：每人 TWD 118,238（6 人共 TWD 709,428）",
+    plan: "傍晚抵達羽田機場，入境領取行李，前往飯店休息準備隔日轉機。" },
+  { day: "D2", date: "06/12 (六)", route: "東京 HND → 哥本哈根 CPH", stayId: "s2", nightNote: "宿：哥本哈根機場周邊（1 晚）",
+    traffic: "✈️ 北歐航空 SAS（11:05 東京羽田 T3 → 17:30 哥本哈根 T3，商務艙／豪華經濟艙，行李直掛米蘭）",
+    plan: "託運行李直掛米蘭，僅攜帶隨身過夜包入境申根區；早點休息因應隔日早班機。" },
+  { day: "D3", date: "06/13 (日)", route: "哥本哈根 CPH → 米蘭 MXP", stayId: "s3", nightNote: "宿：米蘭（第 1/2 晚）",
+    traffic: "✈️ 北歐航空 SAS（08:25 哥本哈根 T3 → 10:35 米蘭馬班塞 T1）＋ 🚄 機場快線進市區",
+    plan: "上午抵米蘭寄放行李；下午參觀米蘭大教堂、艾曼紐二世迴廊；若有預約《最後的晚餐》須排本週日下午場（週一休館）；傍晚運河區晚餐。" },
+  { day: "D4", date: "06/14 (一)", route: "米蘭市區 / 科莫湖", stayId: "s3", nightNote: "宿：米蘭（第 2/2 晚）",
+    traffic: "🚄 市區地鐵或區域火車",
+    plan: "斯福爾扎城堡、布雷拉畫廊與蒙特拿破崙精品街採買，或安排近郊科莫湖半日遊。晚間整理行李準備隔日前往林納機場（LIN）。" },
+  { day: "D5", date: "06/15 (二)", route: "米蘭 LIN → 巴里 BRI → 馬泰拉", stayId: "s4", nightNote: "宿：馬泰拉（1 晚）",
+    traffic: "✈️ 義大利航空 AZ1649（08:55 米蘭林納 LIN → 10:20 巴里 BRI，飛行 1h25m｜每人 TWD 2,982，6 人共 TWD 17,892，無免費託運行李需加購）＋ 🚌 FlixBus 直達巴士（約 11:45–13:00 間發車，車程約 1h15m 抵馬泰拉 Via Don Luigi Sturzo，預估約 €6–12/人）",
+    plan: "10:20 降落巴里後領取行李（約 10:50 出關），於航廈外搭乘 FlixBus 直達馬泰拉（無需進巴里市區轉乘）；午後辦理入住，下午至黃昏深度漫步 Sassi 石窟洞穴古城與欣賞點燈夜景。" },
+  { day: "D6", date: "06/16 (三)", route: "馬泰拉 → 莫諾波利 Monopoli", stayId: "s5", nightNote: "宿：莫諾波利（1 晚）",
+    traffic: "🚗 私人包車（馬泰拉 → 莫諾波利，約 1–1.5h）",
+    plan: "上午可再拍馬泰拉晨景，退房後包車前往海濱白城莫諾波利，下午老城區、港口散步與海鮮晚餐。" },
+  { day: "D7", date: "06/17 (四)", route: "莫諾波利 → 波利尼亞諾・阿爾貝羅貝洛 → 巴里 Bari", stayId: "s6", nightNote: "宿：巴里（1 晚）",
+    traffic: "🚗 私人包車一日遊（退房行李隨車：莫諾波利 → 波利尼亞諾 → 蘑菇村 → 巴里市區）",
+    plan: "上午前往懸崖海蝕洞小鎮波利尼亞諾（Polignano a Mare），下午參觀世界遺產阿爾貝羅貝洛蘑菇村（Trulli），傍晚包車直接送往巴里市區入住，晚間漫步巴里老城區與品嚐貓耳朵麵。" },
+  { day: "D8", date: "06/18 (五)", route: "巴里 BRI → 馬爾他 MLA", stayId: "s7", nightNote: "宿：馬爾他瓦萊塔（第 1/2 晚）",
+    traffic: "🚗 10:15 巴里市區赴機場（包車/計程車約 20m，或 FM2 機場火車）＋ ✈️ 瑞安航空 FR 7107（Malta Air 營運，12:40 巴里 BRI → 14:00 馬爾他 MLA，飛行 1h20m｜PLUS 含 20kg 託運：每人 €82.98，6 人共 €497.88）",
+    plan: "上午在巴里悠閒吃早餐、老城區最後散步，10:15 出發赴機場；14:00 飛抵馬爾他辦理入住後，下午至傍晚遊覽首都瓦萊塔（舊薄荷街、聖若望副主教座堂、上巴拉卡花園看三姐妹城夕陽海景）。" },
+  { day: "D9", date: "06/19 (六)", route: "姆迪納古城・藍洞 Blue Grotto", stayId: "s7", nightNote: "宿：馬爾他瓦萊塔（第 2/2 晚）",
+    traffic: "🚌 當地巴士或包車一日接駁",
+    plan: "上午前往南部海岸藍洞搭小船賞海蝕洞（視海況），下午參觀中世紀寧靜之城姆迪納（Mdina），傍晚返回瓦萊塔享用晚餐。" },
+  { day: "D10", date: "06/20 (日)", route: "馬爾他 MLA → 拿坡里 NAP → 蘇連多", stayId: "s8", nightNote: "宿：蘇連多（第 1/2 晚）",
+    traffic: "🚗 10:45 瓦萊塔赴機場（約 20m）＋ ✈️ 瑞安航空 FR 1723（Malta Air 營運，13:05 馬爾他 MLA → 14:25 拿坡里 NAP，飛行 1h20m｜PLUS 含 20kg 託運：每人 €105.48，6 人共 €632.88）＋ 🚗 機場包車直達蘇連多（約 1h15m）",
+    plan: "上午在瓦萊塔悠閒吃早餐或逛三姐妹城，10:45 出發赴機場；14:25 降落拿坡里領取行李後直接包車南下蘇連多，傍晚入住度假城鎮、老城區散步與海景晚餐。" },
+  { day: "D11", date: "06/21 (一)", route: "卡布里島 Capri 一日遊", stayId: "s8", nightNote: "宿：蘇連多（第 2/2 晚）",
+    traffic: "⛴️ 蘇連多碼頭高速快艇往返",
+    plan: "清晨搭船前往卡布里島進藍洞，下午搭單人纜車登安那卡布里索拉羅山頂俯瞰海灣，傍晚返回蘇連多。" },
+  { day: "D12", date: "06/22 (二)", route: "蘇連多 → 阿瑪菲海岸 → 龐貝古城 → 拿坡里", stayId: "s9", nightNote: "宿：拿坡里（第 1/2 晚）",
+    traffic: "🚗 私人包車一日遊（退房行李隨車：蘇連多 → 波西塔諾 → 阿瑪菲 → 龐貝 → 拿坡里市區）",
+    plan: "07:30 早出發沿阿瑪菲海岸公路遊覽波西塔諾與阿瑪菲小鎮；下午順路北上參觀龐貝古城（避開正午烈日，行李放包車上），傍晚直接送往拿坡里市區入住並品嚐百年披薩。" },
+  { day: "D13", date: "06/23 (三)", route: "拿坡里市區慢遊", stayId: "s9", nightNote: "宿：拿坡里（第 2/2 晚）",
+    traffic: "🚇 市區地鐵 / 步行",
+    plan: "不趕早班機的悠閒緩衝日：遊覽拿坡里老城區、聖塞維諾小堂、翁貝托一世迴廊與海濱散步（若 D12 未去龐貝，亦可改排今日上午搭維蘇威鐵道前往）；晚上早點休息準備隔日 06:55 航班。" },
+  { day: "D14", date: "06/24 (四)", route: "拿坡里 NAP → 巴黎 ORY", stayId: "s10", nightNote: "宿：巴黎（1 晚，建議 CDG 機場或 RER B 線周邊）",
+    traffic: "🚗 清晨 04:30 包車赴機場 ＋ ✈️ 易捷航空 U24183（06:55 拿坡里 → 09:15 巴黎歐里 T1，飛行 2h20m｜每人 TWD 3,625，6 人共 TWD 21,750，無免費託運行李需加購）",
+    plan: "上午抵巴黎後寄放行李，展開市區精華巡禮：艾菲爾鐵塔、凱旋門、香榭麗舍大道、塞納河遊船與百貨最後採買。" },
+  { day: "D15", date: "06/25 (五)", route: "巴黎 CDG → 哥本哈根 CPH → 飛往東京", stayId: null, nightNote: "宿：機上",
+    traffic: "✈️ 北歐航空 SAS（09:50 巴黎戴高樂 T4 → 11:40 哥本哈根 T3；轉機 1h05m → 12:45 飛東京，行李直掛東京）",
+    plan: "06:30 前抵達戴高樂機場辦理海關退稅與行李直掛東京（CPH 轉機僅 65 分鐘，務必準時）。" },
+  { day: "D16", date: "06/26 (六)", route: "東京 HND → 台北 TSA", stayId: null, nightNote: "溫暖的家",
+    traffic: "✈️ 07:55 抵達東京羽田 T3（轉機 4h45m）→ 長榮 BR191（12:40 東京羽田 T3 → 15:05 台北松山 T1，商務艙 D）",
+    plan: "羽田機場免稅店最後採買，下午 15:05 平安返抵台北松山機場。" }
+];
+
+function loadStore() {
+  try { return JSON.parse(localStorage.getItem(STORAGE_KEY)) || {}; }
+  catch (e) { return {}; }
+}
+
+function saveStore(obj) {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(obj)); } catch (e) {}
+}
+
+function getRowData(s, store) {
+  const r = store[s.id] || {};
+  return {
+    dates: r.dates !== undefined ? r.dates : s.dates,
+    nights: r.nights !== undefined ? r.nights : s.nights,
+    area: r.area !== undefined ? r.area : s.area,
+    name: r.name !== undefined ? r.name : "",
+    room: r.room !== undefined ? r.room : "",
+    source: r.source !== undefined ? r.source : "",
+    price: r.price !== undefined ? r.price : ""
+  };
+}
+
+function updateStay(id, field, val) {
+  const store = loadStore();
+  if (!store[id]) store[id] = {};
+  store[id][field] = val;
+  saveStore(store);
+  updateTotals();
+  renderDays();
+}
+
+function updateTotals() {
+  const store = loadStore();
+  let nights = 0;
+  const sums = { TWD: 0, EUR: 0, JPY: 0 };
+
+  STAYS.forEach(s => {
+    const row = getRowData(s, store);
+    nights += Number(row.nights) || 0;
+
+    const raw = String(row.price || "").trim();
+    if (!raw) return;
+    const numMatch = raw.replace(/,/g, "").match(/(\d+(?:\.\d+)?)/);
+    if (!numMatch) return;
+    const val = parseFloat(numMatch[1]);
+    if (/€|eur/i.test(raw)) sums.EUR += val;
+    else if (/¥|jpy|日幣|日圓/i.test(raw)) sums.JPY += val;
+    else sums.TWD += val;
+  });
+
+  document.getElementById("total-nights").textContent = `${nights} 晚`;
+  const parts = [];
+  if (sums.TWD > 0 || (sums.EUR === 0 && sums.JPY === 0)) parts.push(`TWD ${Math.round(sums.TWD).toLocaleString()}`);
+  if (sums.EUR > 0) parts.push(`€${sums.EUR.toLocaleString(undefined, { minimumFractionDigits: 0, maximumFractionDigits: 2 })}`);
+  if (sums.JPY > 0) parts.push(`JPY ${Math.round(sums.JPY).toLocaleString()}`);
+  document.getElementById("total-price").innerHTML = parts.join("<br>");
+}
+
+function renderHotelTable() {
+  const store = loadStore();
+  const tbody = document.getElementById("hotel-tbody");
+  tbody.innerHTML = STAYS.map(s => {
+    const row = getRowData(s, store);
+    return `
+      <tr>
+        <td><input class="tbl-input" value="${esc(row.dates)}" oninput="updateStay('${s.id}','dates',this.value)"></td>
+        <td class="c"><input class="tbl-input num" type="number" min="0" style="width:52px;text-align:center" value="${esc(row.nights)}" oninput="updateStay('${s.id}','nights',this.value)"></td>
+        <td><input class="tbl-input" value="${esc(row.area)}" oninput="updateStay('${s.id}','area',this.value)"></td>
+        <td><input class="tbl-input" placeholder="輸入飯店 / 公寓名稱" value="${esc(row.name)}" oninput="updateStay('${s.id}','name',this.value)"></td>
+        <td><input class="tbl-input" placeholder="如：雙人房×3" value="${esc(row.room)}" oninput="updateStay('${s.id}','room',this.value)"></td>
+        <td><input class="tbl-input" placeholder="如：Booking.com" value="${esc(row.source)}" oninput="updateStay('${s.id}','source',this.value)"></td>
+        <td class="r"><input class="tbl-input num" placeholder="如：TWD 15,000" value="${esc(row.price)}" oninput="updateStay('${s.id}','price',this.value)"></td>
+      </tr>`;
+  }).join("");
+  updateTotals();
+}
+
+function renderDays() {
+  const store = loadStore();
+  const q = (document.getElementById("q").value || "").trim().toLowerCase();
+  const wrap = document.getElementById("itinerary");
+
+  wrap.innerHTML = DATA.map(item => {
+    const stayObj = item.stayId ? STAYS.find(x => x.id === item.stayId) : null;
+    const row = stayObj ? getRowData(stayObj, store) : {};
+    const hSummary = stayObj ? [row.name, row.room, row.source ? `(${row.source})` : "", row.price].filter(Boolean).join(" ｜ ") : "";
+
+    const hay = `${item.day} ${item.date} ${item.route} ${item.nightNote} ${item.traffic} ${item.plan} ${hSummary}`.toLowerCase();
+    if (q && !hay.includes(q)) return "";
+
+    return `
+      <div class="day-card">
+        <div class="day-head">
+          <div class="day-title"><span class="day-badge">${item.day}</span>${item.date} ｜ ${item.route}</div>
+          <div class="stay-tag">${item.nightNote}</div>
+        </div>
+        <div class="grid">
+          <div class="row-item">
+            <div class="label">交通移動</div>
+            <div>${item.traffic}</div>
+          </div>
+          <div class="row-item">
+            <div class="label">行程重點</div>
+            <div>${item.plan}</div>
+          </div>
+          <div class="row-item">
+            <div class="label">住宿資訊</div>
+            <div class="hotel-preview ${hSummary ? "" : "empty"}">${item.stayId ? (esc(hSummary) || "尚未填寫（可於上方「住宿總表」直接編輯）") : "機上 / 溫暖的家"}</div>
+          </div>
+        </div>
+      </div>`;
+  }).join("");
+}
+
+function copyHotelTable() {
+  const store = loadStore();
+  const header = ["住宿日期", "天數", "區域", "住宿名稱", "房型配置", "訂房來源", "價格"].join("\t");
+  const rows = STAYS.map(s => {
+    const row = getRowData(s, store);
+    return [row.dates, row.nights, row.area, row.name, row.room, row.source, row.price].join("\t");
+  });
+  const text = [header, ...rows].join("\n");
+  navigator.clipboard.writeText(text).then(() => {
+    const btn = document.getElementById("copyBtn");
+    btn.textContent = "✅ 已複製（可直接貼上 Excel）";
+    setTimeout(() => { btn.textContent = "📋 複製表格（可貼至 Excel / Google Sheets）"; }, 2200);
+  });
+}
+
+function exportData() {
+  const store = loadStore();
+  const full = {};
+  STAYS.forEach(s => { full[s.id] = getRowData(s, store); });
+  const blob = new Blob([JSON.stringify(full, null, 2)], { type: "application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "europe_16d_hotels.json";
+  a.click();
+}
+
+function importData(e) {
+  const f = e.target.files[0];
+  if (!f) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    try {
+      const obj = JSON.parse(reader.result);
+      saveStore(obj);
+      renderHotelTable();
+      renderDays();
+    } catch (err) {
+      alert("JSON 檔案格式不正確");
+    }
+  };
+  reader.readAsText(f);
+  e.target.value = "";
+}
+
+function clearHotels() {
+  if (!confirm("確定清除所有已填寫的住宿名稱、房型、來源與價格嗎？")) return;
+  try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+  renderHotelTable();
+  renderDays();
+}
+
+function esc(s) {
+  return String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+}
+
+renderHotelTable();
+renderDays();
+</script>
+</body>
+</html>
