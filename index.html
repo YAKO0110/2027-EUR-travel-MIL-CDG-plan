@@ -324,22 +324,22 @@
         </tr>
         <tr>
           <td>06/24 (四)</td>
-          <td>易捷航空 U24183（06:55 拿坡里 NAP → 09:15 巴黎歐里 ORY）</td>
-          <td>經濟艙 Y；<strong>無免費託運行李</strong>（需另加購）；退票 TWD 3,435 起、更改 TWD 1,693 起</td>
-          <td class="r">TWD 3,625</td>
-          <td class="r">TWD 21,750</td>
+          <td>法國航空 AF1579（06:05 拿坡里 NAP → 08:30 巴黎戴高樂 CDG T6，空中巴士 A220）</td>
+          <td>經濟艙 L；<strong>無免費託運行李</strong>（需另加購）；不可退票、不可更改</td>
+          <td class="r">TWD 9,532</td>
+          <td class="r">TWD 57,192</td>
         </tr>
         <tr>
           <td colspan="3"><strong>已查詢機票小計（尚未含 06/15 與 06/24 額外加購託運行李費用）</strong></td>
-          <td class="r"><strong>TWD 124,845<br>＋ €188.46</strong></td>
-          <td class="r"><strong>TWD 749,070<br>＋ €1,130.76</strong></td>
+          <td class="r"><strong>TWD 130,752<br>＋ €188.46</strong></td>
+          <td class="r"><strong>TWD 784,512<br>＋ €1,130.76</strong></td>
         </tr>
       </tbody>
     </table>
   </div>
 
   <div class="filter-bar">
-    <input type="text" id="q" placeholder="輸入日期、城市、航班、住宿或景點關鍵字快速篩選（例如：馬爾他、FR 1723、FlixBus）..." oninput="renderDays()">
+    <input type="text" id="q" placeholder="輸入日期、城市、航班、住宿或景點關鍵字快速篩選（例如：AF1579、FR 1723、FlixBus）..." oninput="renderDays()">
   </div>
 
   <div id="itinerary"></div>
@@ -358,7 +358,7 @@ const STAYS = [
   { id: "s7", dates: "06/18 – 06/20", nights: 2, area: "馬爾他瓦萊塔 Valletta" },
   { id: "s8", dates: "06/20 – 06/22", nights: 2, area: "蘇連多 Sorrento" },
   { id: "s9", dates: "06/22 – 06/24", nights: 2, area: "拿坡里 Napoli" },
-  { id: "s10", dates: "06/24 – 06/25", nights: 1, area: "巴黎 Paris（建議 CDG 或 RER B 線周邊）" }
+  { id: "s10", dates: "06/24 – 06/25", nights: 1, area: "巴黎 Paris（建議 CDG 機場周邊，抵離同機場最順）" }
 ];
 
 const DATA = [
@@ -400,10 +400,10 @@ const DATA = [
     plan: "07:30 早出發沿阿瑪菲海岸公路遊覽波西塔諾與阿瑪菲小鎮；下午順路北上參觀龐貝古城（避開正午烈日，行李放包車上），傍晚直接送往拿坡里市區入住並品嚐百年披薩。" },
   { day: "D13", date: "06/23 (三)", route: "拿坡里市區慢遊", stayId: "s9", nightNote: "宿：拿坡里（第 2/2 晚）",
     traffic: "🚇 市區地鐵 / 步行",
-    plan: "不趕早班機的悠閒緩衝日：遊覽拿坡里老城區、聖塞維諾小堂、翁貝托一世迴廊與海濱散步（若 D12 未去龐貝，亦可改排今日上午搭維蘇威鐵道前往）；晚上早點休息準備隔日 06:55 航班。" },
-  { day: "D14", date: "06/24 (四)", route: "拿坡里 NAP → 巴黎 ORY", stayId: "s10", nightNote: "宿：巴黎（1 晚，建議 CDG 機場或 RER B 線周邊）",
-    traffic: "🚗 清晨 04:30 包車赴機場 ＋ ✈️ 易捷航空 U24183（06:55 拿坡里 → 09:15 巴黎歐里 T1，飛行 2h20m｜每人 TWD 3,625，6 人共 TWD 21,750，無免費託運行李需加購）",
-    plan: "上午抵巴黎後寄放行李，展開市區精華巡禮：艾菲爾鐵塔、凱旋門、香榭麗舍大道、塞納河遊船與百貨最後採買。" },
+    plan: "不趕早班機的悠閒緩衝日：遊覽拿坡里老城區、聖塞維諾小堂、翁貝托一世迴廊與海濱散步（若 D12 未去龐貝，亦可改排今日上午搭維蘇威鐵道前往）；晚上早點休息準備隔日 06:05 航班。" },
+  { day: "D14", date: "06/24 (四)", route: "拿坡里 NAP → 巴黎 CDG", stayId: "s10", nightNote: "宿：巴黎（1 晚，建議 CDG 機場周邊）",
+    traffic: "🚗 清晨 03:45–04:00 包車赴機場 ＋ ✈️ 法國航空 AF1579（06:05 拿坡里 NAP → 08:30 巴黎戴高樂 CDG T6，空中巴士 A220，飛行 2h25m｜每人 TWD 9,532，6 人共 TWD 57,192，無免費託運行李需加購）",
+    plan: "08:30 降落戴高樂機場（與隔日返程同機場），可先將大行李寄放於 CDG 機場飯店後輕裝搭 RER B 進市區，展開精華巡禮：艾菲爾鐵塔、凱旋門、香榭麗舍大道、塞納河遊船與百貨最後採買。" },
   { day: "D15", date: "06/25 (五)", route: "巴黎 CDG → 哥本哈根 CPH → 飛往東京", stayId: null, nightNote: "宿：機上",
     traffic: "✈️ 北歐航空 SAS（09:50 巴黎戴高樂 T4 → 11:40 哥本哈根 T3；轉機 1h05m → 12:45 飛東京，行李直掛東京）",
     plan: "06:30 前抵達戴高樂機場辦理海關退稅與行李直掛東京（CPH 轉機僅 65 分鐘，務必準時）。" },
